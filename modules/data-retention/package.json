@@ -1,0 +1,9 @@
+{
+  "name": "@aihot/data-retention",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./server": "./server.ts",
+    "./articles": "./articles.ts"
+  }
+}

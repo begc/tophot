@@ -1,0 +1,9 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Public report operation identifiers in the API route table"
+condition = "AND"
+paths = ['^apps/api/src/routes/v1\.ts$']
+regexTarget = "secret"
+regexes = ['^V1_OPERATIONS\.(weeklyByWeek|monthlyByMonth)$']

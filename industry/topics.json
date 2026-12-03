@@ -1,0 +1,413 @@
+{
+  "groups": [
+    {
+      "key": "company",
+      "name": "公司与项目",
+      "blurb": "按厂商、开源项目与平台追踪模型、数据系统与音乐产业"
+    },
+    {
+      "key": "field",
+      "name": "技术方向",
+      "blurb": "按技术领域深挖：流处理、湖仓、Agent、AI 音乐……"
+    },
+    {
+      "key": "genre",
+      "name": "内容形态",
+      "blurb": "按内容类型浏览：论文、教程、观点、政策……"
+    }
+  ],
+  "topics": [
+    {
+      "slug": "openai",
+      "name": "OpenAI / ChatGPT",
+      "group": "company",
+      "entityId": "openai",
+      "definition": "OpenAI 的全部动态：GPT 系列模型、ChatGPT 与 Sora 产品、公司战略与人事的持续追踪。"
+    },
+    {
+      "slug": "anthropic",
+      "name": "Anthropic / Claude",
+      "group": "company",
+      "entityId": "anthropic",
+      "definition": "Anthropic 的全部动态：Claude 系列模型、Claude Code、安全研究路线与公司进展的持续追踪。"
+    },
+    {
+      "slug": "google",
+      "name": "Google / Gemini",
+      "group": "company",
+      "entityId": "google",
+      "aliases": [
+        "DeepMind"
+      ],
+      "definition": "Google 与 DeepMind 的动态：Gemini 系列模型、研究成果与产品生态的持续追踪。"
+    },
+    {
+      "slug": "deepseek",
+      "name": "DeepSeek",
+      "group": "company",
+      "entityId": "deepseek",
+      "definition": "DeepSeek（深度求索）的模型发布、开源权重、技术报告与 API 价格变化。"
+    },
+    {
+      "slug": "qwen",
+      "name": "千问 Qwen",
+      "group": "company",
+      "entityId": "qwen",
+      "definition": "阿里千问 Qwen 系列的开源发布与迭代：从旗舰模型到端侧小模型的全谱系动态。"
+    },
+    {
+      "slug": "kimi",
+      "name": "Kimi / 月之暗面",
+      "group": "company",
+      "entityId": "kimi",
+      "definition": "月之暗面 Kimi 系列模型与产品动态：K 系列开源模型、长上下文技术与产品演进的追踪。"
+    },
+    {
+      "slug": "zhipu",
+      "name": "智谱 GLM",
+      "group": "company",
+      "entityId": "zhipu",
+      "definition": "智谱 GLM 系列模型的旗舰发布、代码与推理能力迭代、商业化与生态进展。"
+    },
+    {
+      "slug": "minimax",
+      "name": "MiniMax",
+      "group": "company",
+      "entityId": "minimax",
+      "definition": "MiniMax 的模型与产品动态：M 系列大模型、语音与多模态能力、开源与商业化进展。"
+    },
+    {
+      "slug": "meta",
+      "name": "Meta / Llama",
+      "group": "company",
+      "entityId": "meta",
+      "definition": "Meta 的模型动态：Llama 系列开源权重、研究发布与 AI 产品布局。"
+    },
+    {
+      "slug": "xai",
+      "name": "xAI / Grok",
+      "group": "company",
+      "entityId": "xai",
+      "definition": "马斯克 xAI 与 Grok 系列的全部动态：模型迭代、算力扩张与 X 平台整合的持续追踪。"
+    },
+    {
+      "slug": "bytedance",
+      "name": "字节跳动 / 豆包",
+      "group": "company",
+      "entityId": "bytedance",
+      "definition": "字节跳动的模型与数据产品动态：豆包与 Seed 模型、火山引擎、ByteHouse、扣子，以及抖音与汽水音乐的音乐侧动作。"
+    },
+    {
+      "slug": "tencent",
+      "name": "腾讯 / 混元",
+      "group": "company",
+      "entityId": "tencent",
+      "definition": "腾讯的模型、云与音乐布局：混元系列、腾讯云数据产品、腾讯音乐生态的动态追踪。"
+    },
+    {
+      "slug": "nvidia",
+      "name": "NVIDIA 英伟达",
+      "group": "company",
+      "entityId": "nvidia",
+      "definition": "英伟达的算力与生态动态：GPU 新品、CUDA 生态、加速库与 AI 算力市场的风向。"
+    },
+    {
+      "slug": "hugging-face",
+      "name": "Hugging Face",
+      "group": "company",
+      "entityId": "hugging-face",
+      "definition": "Hugging Face 开源社区动态：热门模型与数据集、排行榜变化与开源生态的晴雨表。"
+    },
+    {
+      "slug": "apache-flink",
+      "name": "Apache Flink",
+      "group": "company",
+      "entityId": "apache-flink",
+      "aliases": [
+        "Flink"
+      ],
+      "definition": "Apache Flink 的全部动态：版本发布、流批一体能力、Flink SQL 与 CDC 生态、运维与调优实践。"
+    },
+    {
+      "slug": "apache-kafka",
+      "name": "Apache Kafka",
+      "group": "company",
+      "entityId": "apache-kafka",
+      "aliases": [
+        "Kafka"
+      ],
+      "definition": "Apache Kafka 与事件流生态：版本发布、KRaft、Kafka Connect 与流平台架构的进展。"
+    },
+    {
+      "slug": "clickhouse",
+      "name": "ClickHouse",
+      "group": "company",
+      "entityId": "clickhouse",
+      "definition": "ClickHouse 的版本、性能与云服务动态：分析引擎能力、存算分离与实时分析场景的追踪。"
+    },
+    {
+      "slug": "databricks",
+      "name": "Databricks",
+      "group": "company",
+      "entityId": "databricks",
+      "definition": "Databricks 与湖仓生态：Spark 与 Delta Lake、Unity Catalog、数据智能平台的发布与经营动态。"
+    },
+    {
+      "slug": "snowflake",
+      "name": "Snowflake",
+      "group": "company",
+      "entityId": "snowflake",
+      "definition": "Snowflake 的产品、性能与经营动态：云数据仓库能力演进、AI 功能与财报信号。"
+    },
+    {
+      "slug": "confluent",
+      "name": "Confluent",
+      "group": "company",
+      "entityId": "confluent",
+      "definition": "Confluent 的流数据平台动态：Kafka 托管服务、Flink 云产品与实时数据基础设施的商业进展。"
+    },
+    {
+      "slug": "pingcap",
+      "name": "PingCAP / TiDB",
+      "group": "company",
+      "entityId": "pingcap",
+      "aliases": [
+        "TiDB"
+      ],
+      "definition": "PingCAP 与 TiDB 的动态：分布式数据库版本、HTAP 能力、开源治理与商业化进展。"
+    },
+    {
+      "slug": "doris",
+      "name": "Apache Doris",
+      "group": "company",
+      "entityId": "doris",
+      "aliases": [
+        "SelectDB"
+      ],
+      "definition": "Apache Doris 与 SelectDB 的动态：实时分析引擎版本、性能基准、湖仓查询与国内落地案例。"
+    },
+    {
+      "slug": "starrocks",
+      "name": "StarRocks",
+      "group": "company",
+      "entityId": "starrocks",
+      "definition": "StarRocks 的版本、性能与湖仓分析动态：向量化引擎、物化视图与实时数仓场景。"
+    },
+    {
+      "slug": "risingwave",
+      "name": "RisingWave",
+      "group": "company",
+      "entityId": "risingwave",
+      "definition": "RisingWave 等流数据库的动态：流式物化视图、Postgres 兼容路线与实时数据栈的演进。"
+    },
+    {
+      "slug": "suno",
+      "name": "Suno / AI 音乐公司",
+      "group": "company",
+      "entityId": "suno",
+      "aliases": [
+        "Udio"
+      ],
+      "definition": "Suno、Udio 等 AI 音乐公司的模型能力、版权诉讼与商业合作动态。"
+    },
+    {
+      "slug": "streaming",
+      "name": "流处理与消息队列",
+      "group": "field",
+      "tags": [
+        "流处理",
+        "消息队列"
+      ],
+      "definition": "流处理与事件流：Flink、Kafka、Pulsar、Redpanda 这些引擎与平台的版本、架构与性能变化，以及事件驱动架构的实践。"
+    },
+    {
+      "slug": "olap",
+      "name": "查询与分析引擎",
+      "group": "field",
+      "tags": [
+        "OLAP",
+        "查询引擎"
+      ],
+      "definition": "分析与查询引擎：ClickHouse、Doris、StarRocks、DuckDB、Trino、Snowflake、Databricks 这类的内核、版本与性能变化，以及联邦查询与查询优化。厂商把引擎做成托管服务是产品。"
+    },
+    {
+      "slug": "vector-db",
+      "name": "向量数据库与检索",
+      "group": "field",
+      "tags": [
+        "向量数据库"
+      ],
+      "definition": "向量与混合检索的工程进展：Milvus、Qdrant、pgvector 等索引结构、性能与 RAG 落地经验。"
+    },
+    {
+      "slug": "agent",
+      "name": "Agent 智能体",
+      "group": "field",
+      "tags": [
+        "Agent"
+      ],
+      "definition": "让模型自主规划、调用工具、完成多步任务的技术方向：Agent 框架、运行循环与评测基准的动态。"
+    },
+    {
+      "slug": "coding",
+      "name": "AI 编码",
+      "group": "field",
+      "tags": [
+        "编码"
+      ],
+      "definition": "AI 写代码的一切：编码助手、Vibe Coding、代码模型评测与开发工作流变革。"
+    },
+    {
+      "slug": "reasoning",
+      "name": "推理能力",
+      "group": "field",
+      "tags": [
+        "推理"
+      ],
+      "definition": "模型推理能力的进展：思维链、推理模型、数学与逻辑基准的突破与争议。"
+    },
+    {
+      "slug": "multimodal",
+      "name": "多模态",
+      "group": "field",
+      "tags": [
+        "多模态"
+      ],
+      "definition": "文本之外的能力：视觉理解、图文混合、音视频输入输出的模型与产品进展。"
+    },
+    {
+      "slug": "music-picks",
+      "name": "乐评与推荐",
+      "group": "field",
+      "tags": [
+        "推荐/乐评",
+        "乐评"
+      ],
+      "definition": "值得一听的东西：权威乐评与编辑推荐、年度与流派盘点、权威榜单与小众佳作。判断标准是口碑与制作水准，不是流量——不含抖音热歌、重金属与实验音乐。港台内地欧美日韩都有。"
+    },
+    {
+      "slug": "model-releases",
+      "name": "模型发布",
+      "group": "genre",
+      "tags": [
+        "模型发布"
+      ],
+      "definition": "新模型的发布、开源与迭代：旗舰更新、开源权重放出、性能与价格变化的第一时间记录。"
+    },
+    {
+      "slug": "engine-releases",
+      "name": "引擎发布",
+      "group": "genre",
+      "tags": [
+        "引擎发布"
+      ],
+      "definition": "数据引擎与基础设施的版本发布：Flink、Kafka、ClickHouse、Doris 这类项目的 release notes 与升级要点。"
+    },
+    {
+      "slug": "product-updates",
+      "name": "产品更新",
+      "group": "genre",
+      "tags": [
+        "产品更新"
+      ],
+      "definition": "产品与应用的功能上新、改版与商业化动态——谁家的产品变强了、变贵了、能用了。"
+    },
+    {
+      "slug": "papers",
+      "name": "论文研究",
+      "group": "genre",
+      "tags": [
+        "论文/研究"
+      ],
+      "definition": "值得读的论文与研究成果：模型、数据系统与音频技术的架构创新、实验发现与理论进展。"
+    },
+    {
+      "slug": "benchmarks",
+      "name": "评测基准",
+      "group": "genre",
+      "tags": [
+        "评测/基准"
+      ],
+      "definition": "到底谁更强：Benchmark 成绩、性能基准、评测方法论争议与排行榜变化的持续记录。"
+    },
+    {
+      "slug": "tutorials",
+      "name": "教程实践",
+      "group": "genre",
+      "tags": [
+        "教程/实践"
+      ],
+      "definition": "拿来就能用的实操内容：配置方法、调优经验、工作流搭建与踩坑复盘。"
+    },
+    {
+      "slug": "opinions",
+      "name": "大佬观点",
+      "group": "genre",
+      "tags": [
+        "大佬观点"
+      ],
+      "definition": "行业关键人物在想什么：创始人访谈、研究者论战、投资人判断的观点集合。"
+    },
+    {
+      "slug": "trends",
+      "name": "现象与趋势",
+      "group": "genre",
+      "tags": [
+        "现象/趋势"
+      ],
+      "definition": "正在发生的行业级变化：技术路线迁移、能力涌现、社会影响与市场格局的观察。"
+    },
+    {
+      "slug": "industry",
+      "name": "行业动态",
+      "group": "genre",
+      "tags": [
+        "行业动态"
+      ],
+      "definition": "各板块的商业脉搏：融资并购、人事变动、合作与竞争、政策与市场信号。"
+    },
+    {
+      "slug": "policy",
+      "name": "政策监管",
+      "group": "genre",
+      "tags": [
+        "政策/监管"
+      ],
+      "definition": "相关政策法规与政府监管动态：AI 与数据立法、版权规则、出口管制与全球治理框架的追踪。"
+    },
+    {
+      "slug": "tech-interview",
+      "name": "技术面试",
+      "group": "field",
+      "tags": [
+        "技术面试",
+        "系统设计"
+      ],
+      "definition": "面试流程、面试题与解法、系统设计题与招聘方的筛选标准。"
+    },
+    {
+      "slug": "hiring",
+      "name": "招聘与求职",
+      "group": "genre",
+      "tags": [
+        "招聘信息",
+        "面试/求职"
+      ],
+      "definition": "正在招人的具体岗位，以及面经、求职经验、简历与谈薪的可复用做法。"
+    },
+    {
+      "slug": "lakehouse-arch",
+      "name": "湖仓与架构",
+      "group": "field",
+      "tags": [
+        "湖仓",
+        "表格式",
+        "编排调度",
+        "数据治理",
+        "实时数仓",
+        "CDC"
+      ],
+      "definition": "把数据系统搭起来的部分：Iceberg / Hudi / Paimon / Delta 这些表格式与湖仓一体，Catalog 与元数据，实时数仓与流批一体的架构选型，CDC 与数据同步，编排调度（Airflow / Dagster / dbt），数据质量与血缘，成本与容量治理，以及有真实规模的生产复盘。"
+    }
+  ]
+}

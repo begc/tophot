@@ -1,0 +1,6318 @@
+{
+  "$comment": "潮汐的示范信源：首次启动时导入（scripts/seed.ts），已存在的不会被覆盖。之后在后台“信源”里新建、修改和暂停。字段说明见 docs/customize.md。全部 URL 已联网验证（200、有条目、最新条目在 30 天内）。",
+  "sources": [
+    {
+      "id": "rss-openai-news",
+      "name": "OpenAI News",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://openai.com/news/rss.xml",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "openai",
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-google-deepmind",
+      "name": "Google DeepMind",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://deepmind.google/blog/rss.xml",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "google",
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-google-research",
+      "name": "Google Research",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://research.google/blog/rss/",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "google",
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "官方",
+        "研究"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-hugging-face",
+      "name": "Hugging Face Blog",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://huggingface.co/blog/feed.xml",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "hugging-face",
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "官方",
+        "开源"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-microsoft-research",
+      "name": "Microsoft Research",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.microsoft.com/en-us/research/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "microsoft",
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "官方",
+        "研究"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-nvidia-blog",
+      "name": "NVIDIA Blog",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://blogs.nvidia.com/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "nvidia",
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-aws-ml",
+      "name": "AWS Machine Learning Blog",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://aws.amazon.com/blogs/machine-learning/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "官方",
+        "教程"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-github-ai",
+      "name": "GitHub Blog · AI & ML",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://github.blog/ai-and-ml/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-mistral",
+      "name": "Mistral AI",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://mistral.ai/rss.xml",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "mistral",
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bair",
+      "name": "Berkeley AI Research",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://bair.berkeley.edu/blog/feed.xml",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "研究"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-the-verge-ai",
+      "name": "The Verge · AI",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "媒体"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-techcrunch-ai",
+      "name": "TechCrunch · AI",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "媒体"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-ars-technica-ai",
+      "name": "Ars Technica · AI",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://arstechnica.com/ai/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "媒体"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-mit-tech-review-ai",
+      "name": "MIT Technology Review · AI",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "媒体"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-the-decoder",
+      "name": "The Decoder",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://the-decoder.com/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "媒体"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-simon-willison",
+      "name": "Simon Willison",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://simonwillison.net/atom/everything/",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "个人"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-import-ai",
+      "name": "Import AI",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://importai.substack.com/feed",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "个人",
+        "周刊"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-latent-space",
+      "name": "Latent Space",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.latent.space/feed",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "个人"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-qbitai",
+      "name": "量子位",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.qbitai.com/feed",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "媒体",
+        "中文"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-flink-blog",
+      "name": "Apache Flink Blog",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://flink.apache.org/posts/index.xml",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "apache-flink",
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "官方",
+        "开源"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-clickhouse-blog",
+      "name": "ClickHouse Blog",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://clickhouse.com/rss.xml",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "clickhouse",
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-confluent-blog",
+      "name": "Confluent Blog",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.confluent.io/rss.xml",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "confluent",
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-databricks-blog",
+      "name": "Databricks Blog",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.databricks.com/feed",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "databricks",
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-snowflake-blog",
+      "name": "Snowflake Blog",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.snowflake.com/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "snowflake",
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-duckdb-news",
+      "name": "DuckDB News",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://duckdb.org/feed.xml",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "duckdb",
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "官方",
+        "开源"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-debezium-blog",
+      "name": "Debezium Blog",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://debezium.io/feed.xml",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "官方",
+        "开源"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-redpanda-blog",
+      "name": "Redpanda Blog",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://redpanda.com/blog/rss.xml",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "redpanda",
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-pingcap-blog",
+      "name": "PingCAP Blog",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.pingcap.com/blog/rss/",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "pingcap",
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-tdengine-blog",
+      "name": "TDengine Blog",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://tdengine.com/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "tdengine",
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-aws-bigdata",
+      "name": "AWS Big Data Blog",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://aws.amazon.com/blogs/big-data/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "aws",
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "官方",
+        "教程"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-aws-database",
+      "name": "AWS Database Blog",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://aws.amazon.com/blogs/database/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "aws",
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "官方",
+        "教程"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-elastic-blog",
+      "name": "Elastic Blog",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.elastic.co/blog/feed",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "elastic",
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bytebytego",
+      "name": "ByteByteGo",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://blog.bytebytego.com/feed",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 180
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "周刊"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bbc-world",
+      "name": "BBC World",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://feeds.bbci.co.uk/news/world/rss.xml",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "媒体",
+        "时事"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-guardian-world",
+      "name": "The Guardian · World",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.theguardian.com/world/rss",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "媒体",
+        "时事"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-guardian-politics",
+      "name": "The Guardian · Politics",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.theguardian.com/politics/rss",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "媒体",
+        "政治"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-aljazeera",
+      "name": "Al Jazeera",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.aljazeera.com/xml/rss/all.xml",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "媒体",
+        "国际"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-pbs-newshour",
+      "name": "PBS NewsHour",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.pbs.org/newshour/feeds/rss/headlines",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "媒体",
+        "时事"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-politico",
+      "name": "Politico · Politics",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://rss.politico.com/politics-news.xml",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "媒体",
+        "政治"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-the-hill",
+      "name": "The Hill",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://thehill.com/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "媒体",
+        "政治"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-axios",
+      "name": "Axios",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.axios.com/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "媒体",
+        "政治"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-the-diplomat",
+      "name": "The Diplomat",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://thediplomat.com/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "媒体",
+        "国际"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-war-on-the-rocks",
+      "name": "War on the Rocks",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://warontherocks.com/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "媒体",
+        "军事"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-france24",
+      "name": "France 24",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.france24.com/en/rss",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "媒体",
+        "国际"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-scmp",
+      "name": "South China Morning Post",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.scmp.com/rss/91/feed",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "媒体",
+        "国际"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-propublica",
+      "name": "ProPublica",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.propublica.org/feeds/propublica/main",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "媒体",
+        "调查"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bellingcat",
+      "name": "Bellingcat",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.bellingcat.com/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "媒体",
+        "调查"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-chinanews-scroll",
+      "name": "中国新闻网 · 要闻",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.chinanews.com.cn/rss/scroll-news.xml",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 30,
+      "tags": [
+        "中文",
+        "时事"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-chinanews-society",
+      "name": "中国新闻网 · 社会",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.chinanews.com.cn/rss/society.xml",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "中文",
+        "社会"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-chinanews-finance",
+      "name": "中国新闻网 · 财经",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.chinanews.com.cn/rss/finance.xml",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "中文",
+        "经济"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bbc-zhongwen",
+      "name": "BBC 中文",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "中文",
+        "国际"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-jiemian",
+      "name": "界面新闻",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://a.jiemian.com/index.php?m=article&a=rss",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "中文",
+        "时事"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-google-ai-blog",
+      "name": "Google · AI Blog",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://blog.google/technology/ai/rss/",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "google",
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-github-changelog",
+      "name": "GitHub Changelog",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://github.blog/changelog/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "官方"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-dagster",
+      "name": "Dagster",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://dagster.io/blog/rss.xml",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "官方",
+        "编排调度"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-influxdata",
+      "name": "InfluxData Blog",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.influxdata.com/blog/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "官方",
+        "时序数据库"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-postgresql-news",
+      "name": "PostgreSQL News",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.postgresql.org/news.rss",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "官方",
+        "数据库"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-planet-postgresql",
+      "name": "Planet PostgreSQL",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://planet.postgresql.org/rss20.xml",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "社区",
+        "数据库"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-yugabyte",
+      "name": "Yugabyte Blog",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.yugabyte.com/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "官方",
+        "数据库"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-singlestore",
+      "name": "SingleStore Blog",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.singlestore.com/blog/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "官方",
+        "OLAP"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-monte-carlo",
+      "name": "Monte Carlo Data",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.montecarlodata.com/blog/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "官方",
+        "数据治理"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-airbnb-engineering",
+      "name": "Airbnb Engineering",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://medium.com/feed/airbnb-engineering",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 240,
+      "tags": [
+        "大厂技术",
+        "数据工程"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-meta-engineering",
+      "name": "Meta Engineering",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://engineering.fb.com/feed",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 240,
+      "tags": [
+        "大厂技术",
+        "数据工程"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-supabase",
+      "name": "Supabase Blog",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://supabase.com/feed.xml",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "官方",
+        "数据库"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-vespa",
+      "name": "Vespa Blog",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://blog.vespa.ai/feed.xml",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "官方",
+        "向量数据库"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-weaviate",
+      "name": "Weaviate Blog",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://weaviate.io/blog/rss.xml",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "官方",
+        "向量数据库"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-redis",
+      "name": "Redis Blog",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://redis.io/blog/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "官方",
+        "数据库"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-planetscale",
+      "name": "PlanetScale Blog",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://planetscale.com/blog/feed.atom",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "官方",
+        "数据库"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-langchain-blog",
+      "name": "LangChain Blog",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.langchain.com/blog/rss.xml",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "官方",
+        "Agent"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-pydantic",
+      "name": "Pydantic",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://pydantic.dev/feed.xml",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "官方",
+        "Agent"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-aider",
+      "name": "Aider",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://aider.chat/feed.xml",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "官方",
+        "编码"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-arize",
+      "name": "Arize Blog",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://arize.com/blog/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "官方",
+        "Agent"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-together-ai",
+      "name": "Together AI",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.together.ai/blog/rss.xml",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "官方",
+        "部署/工程"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-medium-ai-agents",
+      "name": "Medium · AI Agents",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://medium.com/feed/tag/ai-agents",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "个人",
+        "Agent"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-medium-llm-agent",
+      "name": "Medium · LLM Agent",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://medium.com/feed/tag/llm-agent",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "个人",
+        "Agent"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-interconnects",
+      "name": "Interconnects",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.interconnects.ai/feed",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 240,
+      "tags": [
+        "个人",
+        "研究"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-ahead-of-ai",
+      "name": "Ahead of AI",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://magazine.sebastianraschka.com/feed",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 240,
+      "tags": [
+        "个人",
+        "研究"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-hamel-husain",
+      "name": "Hamel Husain",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://hamel.dev/index.xml",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 240,
+      "tags": [
+        "个人",
+        "Agent"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-system-design-one",
+      "name": "System Design One",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://newsletter.systemdesign.one/feed",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 360
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 360,
+      "tags": [
+        "英文",
+        "系统设计",
+        "Agent"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-sglang-releases",
+      "name": "SGLang · Releases",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://github.com/sgl-project/sglang/releases.atom",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "官方",
+        "部署/工程",
+        "开源"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-langgraph-releases",
+      "name": "LangGraph · Releases",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://github.com/langchain-ai/langgraph/releases.atom",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "官方",
+        "Agent",
+        "开源"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-mcp-typescript-releases",
+      "name": "MCP TypeScript SDK · Releases",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://github.com/modelcontextprotocol/typescript-sdk/releases.atom",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "官方",
+        "MCP/工具调用",
+        "开源"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-vllm-releases",
+      "name": "vLLM · Releases",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://github.com/vllm-project/vllm/releases.atom",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "官方",
+        "部署/工程",
+        "开源"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-pitchfork-track-reviews",
+      "name": "Pitchfork · Track Reviews",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://pitchfork.com/feed/feed-track-reviews/rss",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "媒体",
+        "乐评"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-pitchfork-album-reviews",
+      "name": "Pitchfork · Album Reviews",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://pitchfork.com/feed/feed-album-reviews/rss",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "媒体",
+        "乐评"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-stereogum",
+      "name": "Stereogum",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://stereogum.com/feed",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "媒体",
+        "乐评"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-earmilk",
+      "name": "Earmilk",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://earmilk.com/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "媒体",
+        "乐评"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-gorilla-vs-bear",
+      "name": "Gorilla vs. Bear",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.gorillavsbear.net/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "媒体",
+        "乐评"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-line-of-best-fit",
+      "name": "The Line of Best Fit",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.thelineofbestfit.com/feed",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "媒体",
+        "乐评"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-factmag",
+      "name": "FACT Magazine",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.factmag.com/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "媒体",
+        "电子音乐"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-xxlmag",
+      "name": "XXL",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.xxlmag.com/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "媒体",
+        "乐评"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-spin",
+      "name": "Spin",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.spin.com/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "媒体",
+        "乐评"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-npr-music",
+      "name": "NPR Music",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://feeds.npr.org/1039/rss.xml",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "媒体",
+        "乐评"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-chinanews-china",
+      "name": "中国新闻网 · 时政",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.chinanews.com.cn/rss/china.xml",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "中文",
+        "政治"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-chinanews-world",
+      "name": "中国新闻网 · 国际",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.chinanews.com.cn/rss/world.xml",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "中文",
+        "国际"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-the-conversation",
+      "name": "The Conversation",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://theconversation.com/articles.atom",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "媒体",
+        "国际",
+        "时事"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-npr-news",
+      "name": "NPR News",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://feeds.npr.org/1001/rss.xml",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 30,
+      "tags": [
+        "媒体",
+        "国际",
+        "时事"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-sky-news-world",
+      "name": "Sky News · World",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://feeds.skynews.com/feeds/rss/world.xml",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 30,
+      "tags": [
+        "媒体",
+        "国际",
+        "时事"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-cbs-world",
+      "name": "CBS News · World",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.cbsnews.com/latest/rss/world",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 30,
+      "tags": [
+        "媒体",
+        "国际",
+        "时事"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-rfi-chinese",
+      "name": "RFI 中文",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.rfi.fr/cn/rss",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 30,
+      "tags": [
+        "中文",
+        "国际",
+        "时事"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-cn-thepaper",
+      "name": "澎湃新闻",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://plink.anyfeeder.com/thepaper",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 30,
+      "tags": [
+        "中文",
+        "时事"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-cn-xinhua",
+      "name": "新华社",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://plink.anyfeeder.com/newscn/whxw",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 30,
+      "tags": [
+        "中文",
+        "时事"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-cn-people",
+      "name": "人民日报",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://plink.anyfeeder.com/people-daily",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 30,
+      "tags": [
+        "中文",
+        "时事"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-cn-cctv",
+      "name": "央视新闻",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://plink.anyfeeder.com/weixin/cctvnewscenter",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 30,
+      "tags": [
+        "中文",
+        "时事"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-cn-infzm",
+      "name": "南方周末",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://plink.anyfeeder.com/infzm/news",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "中文",
+        "时事",
+        "调查"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-cn-jingjiribao",
+      "name": "经济日报",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://plink.anyfeeder.com/jingjiribao",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 30,
+      "tags": [
+        "中文",
+        "时事",
+        "经济"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-cn-caixin",
+      "name": "财新网",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://plink.anyfeeder.com/weixin/caixinwang",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "中文",
+        "时事",
+        "调查"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-cn-cctv-finance",
+      "name": "央视财经",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://plink.anyfeeder.com/weixin/cctvyscj",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 30,
+      "tags": [
+        "中文",
+        "时事",
+        "经济"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-cn-banyuetan",
+      "name": "半月谈",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://plink.anyfeeder.com/weixin/banyuetan-weixin",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "中文",
+        "政治"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-cn-xiake-island",
+      "name": "侠客岛",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://plink.anyfeeder.com/weixin/xiake_island",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "中文",
+        "政治"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-cn-chinadaily-china",
+      "name": "中国日报 · 时政",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://plink.anyfeeder.com/chinadaily/china",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 30,
+      "tags": [
+        "中文",
+        "政治"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-cn-huanqiu",
+      "name": "环球时报",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://plink.anyfeeder.com/weixin/hqsbwx",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 30,
+      "tags": [
+        "中文",
+        "国际"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-cn-ckxx",
+      "name": "参考消息",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://plink.anyfeeder.com/weixin/ckxxwx",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 30,
+      "tags": [
+        "中文",
+        "国际"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-apple-ml",
+      "name": "Apple Machine Learning",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://machinelearning.apple.com/rss.xml",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "官方",
+        "研究"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-amazon-science",
+      "name": "Amazon Science",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.amazon.science/index.rss",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "官方",
+        "研究"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-roboflow",
+      "name": "Roboflow Blog",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://blog.roboflow.com/rss/",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "官方",
+        "教程"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-trino",
+      "name": "Trino",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://trino.io/feed.xml",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "官方",
+        "查询引擎"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-neo4j",
+      "name": "Neo4j",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://neo4j.com/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "官方",
+        "数据库"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-ruby-china-jobs",
+      "name": "Ruby China · 招聘",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://ruby-china.org/topics/node25/feed",
+        "_aihot": {
+          "initialBackfillLimit": 3
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "中文",
+        "招聘信息"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-yuancheng-work",
+      "name": "远程.work",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://yuancheng.work/feed",
+        "_aihot": {
+          "initialBackfillLimit": 3
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "中文",
+        "招聘信息",
+        "远程办公"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-v2ex-jobs",
+      "name": "V2EX · 酷工作",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.v2ex.com/feed/tab/jobs.xml",
+        "_aihot": {
+          "initialBackfillLimit": 3
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "中文",
+        "招聘信息"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-weworkremotely",
+      "name": "We Work Remotely",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://weworkremotely.com/categories/remote-programming-jobs.rss",
+        "_aihot": {
+          "initialBackfillLimit": 3
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "英文",
+        "远程办公"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-hn-whoishiring",
+      "name": "Hacker News · Who is Hiring",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://hnrss.org/whoishiring",
+        "_aihot": {
+          "initialBackfillLimit": 3
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 360,
+      "tags": [
+        "英文",
+        "招聘信息"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-hn-jobs",
+      "name": "Hacker News · Jobs",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://hnrss.org/jobs",
+        "_aihot": {
+          "initialBackfillLimit": 3
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "英文",
+        "招聘信息"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-devto-jobs",
+      "name": "DEV · Jobs",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://dev.to/feed/tag/jobs",
+        "_aihot": {
+          "initialBackfillLimit": 3
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "英文",
+        "招聘信息"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-medium-interview",
+      "name": "Medium · Interview Preparation",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://medium.com/feed/tag/interview-preparation",
+        "_aihot": {
+          "initialBackfillLimit": 3
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "英文",
+        "面试/求职"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-medium-job-search",
+      "name": "Medium · Job Search",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://medium.com/feed/tag/job-search",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "英文",
+        "求职"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-pragmatic-engineer",
+      "name": "The Pragmatic Engineer",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://newsletter.pragmaticengineer.com/feed",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 240,
+      "tags": [
+        "英文",
+        "行业动态"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-billboard-chart",
+      "name": "Billboard · Chart Beat",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.billboard.com/c/music/chart-beat/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "媒体",
+        "榜单"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-billboard",
+      "name": "Billboard",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.billboard.com/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "媒体",
+        "榜单"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-pitchfork-news",
+      "name": "Pitchfork · News",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://pitchfork.com/feed/feed-news/rss",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "媒体",
+        "乐评"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-npr-all-songs",
+      "name": "NPR · All Songs Considered",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://feeds.npr.org/510019/podcast.xml",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "媒体",
+        "播客",
+        "乐评"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-npr-tiny-desk",
+      "name": "NPR · Tiny Desk",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://feeds.npr.org/510282/podcast.xml",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "媒体",
+        "播客"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-song-exploder",
+      "name": "Song Exploder",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://songexploder.net/feed",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "媒体",
+        "播客"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-theneedledrop",
+      "name": "The Needle Drop",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://theneedledrop.com/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "媒体",
+        "播客",
+        "乐评"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-slipped-disc",
+      "name": "Slipped Disc",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://slippedisc.com/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "媒体",
+        "古典"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-guardian-music",
+      "name": "The Guardian · Music",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.theguardian.com/music/rss",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "媒体",
+        "乐评"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-arxiv-ma",
+      "name": "arXiv · 多智能体",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://arxiv.org/rss/cs.MA",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "研究",
+        "论文",
+        "Agent"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-uncut",
+      "name": "Uncut",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.uncut.co.uk/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "媒体",
+        "乐评",
+        "英国"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-crack-magazine",
+      "name": "Crack Magazine",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://crackmagazine.net/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "媒体",
+        "乐评",
+        "英国"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-electronic-sound",
+      "name": "Electronic Sound",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.electronicsound.co.uk/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "媒体",
+        "乐评",
+        "英国"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-popmatters",
+      "name": "PopMatters",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.popmatters.com/feed",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "媒体",
+        "乐评",
+        "美国"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-aquarium-drunkard",
+      "name": "Aquarium Drunkard",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://aquariumdrunkard.com/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "媒体",
+        "乐评",
+        "美国"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-the-fader",
+      "name": "The FADER",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.thefader.com/feed",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "媒体",
+        "乐评",
+        "美国"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-tapeop",
+      "name": "Tape Op",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.tapeop.com/rss",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 240,
+      "tags": [
+        "媒体",
+        "制作",
+        "美国"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-blow-streetvoice",
+      "name": "Blow 吹音樂",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://blow.streetvoice.com/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "媒体",
+        "乐评",
+        "台湾"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-ysolife",
+      "name": "樂手巢",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://ysolife.com/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "媒体",
+        "乐评",
+        "台湾"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-natalie-music",
+      "name": "音楽ナタリー",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://natalie.mu/music/feed/news",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "媒体",
+        "乐评",
+        "日本"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-seoulbeats",
+      "name": "Seoulbeats",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://seoulbeats.com/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "媒体",
+        "乐评",
+        "韩国"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "web-lmarena-blog",
+      "name": "LMArena Blog",
+      "kind": "web_list",
+      "config": {
+        "url": "https://lmarena.ai/blog",
+        "parseMode": "html",
+        "itemSelector": "a[href^=\"/blog/\"]",
+        "linkSelector": "a",
+        "titleSelector": "h3",
+        "denyUrlPrefixes": [
+          "https://lmarena.ai/blog/category"
+        ],
+        "_aihot": {
+          "initialBackfillLimit": 3
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "官方",
+        "评测"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "web-langfuse-blog",
+      "name": "Langfuse · Blog",
+      "kind": "web_list",
+      "config": {
+        "itemSelector": "a[href*=\"/blog/\"]",
+        "titleSelector": "h3",
+        "publishedAtRegex": "/blog/(\\d{4}-\\d{2}-\\d{2})",
+        "url": "https://langfuse.com/blog",
+        "parseMode": "html",
+        "allowUrlPrefixes": [
+          "https://langfuse.com/blog/"
+        ]
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "官方",
+        "Agent"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "web-llamaindex-blog",
+      "name": "LlamaIndex · Blog",
+      "kind": "web_list",
+      "config": {
+        "itemSelector": "a[href*=\"/blog/\"]",
+        "url": "https://www.llamaindex.ai/blog",
+        "parseMode": "html",
+        "allowUrlPrefixes": [
+          "https://www.llamaindex.ai/blog/"
+        ]
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "官方",
+        "Agent"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "web-dbt-blog",
+      "name": "dbt · Blog",
+      "kind": "web_list",
+      "config": {
+        "itemSelector": "a[href*=\"/blog/\"]",
+        "url": "https://www.getdbt.com/blog",
+        "parseMode": "html",
+        "allowUrlPrefixes": [
+          "https://www.getdbt.com/blog/"
+        ]
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "官方",
+        "数据工程"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "web-airflow-blog",
+      "name": "Apache Airflow · Blog",
+      "kind": "web_list",
+      "config": {
+        "itemSelector": ".list-item",
+        "linkSelector": ".box-event__blogpost--header a",
+        "titleSelector": ".box-event__blogpost--header a",
+        "publishedAtSelector": ".box-event__blogpost--date",
+        "url": "https://airflow.apache.org/blog/",
+        "parseMode": "html",
+        "allowUrlPrefixes": [
+          "https://airflow.apache.org/blog/"
+        ]
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "官方",
+        "编排调度"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "web-letta-blog",
+      "name": "Letta · Blog",
+      "kind": "web_list",
+      "config": {
+        "itemSelector": "a.pub",
+        "titleSelector": ".pub__title",
+        "url": "https://www.letta.com/blog",
+        "parseMode": "html",
+        "allowUrlPrefixes": [
+          "https://www.letta.com/blog/"
+        ]
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 240,
+      "tags": [
+        "官方",
+        "Agent"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "web-chroma-changelog",
+      "name": "Chroma · Changelog",
+      "kind": "web_list",
+      "config": {
+        "itemSelector": "a[href^=\"/changelog/\"]",
+        "titleSelector": ".font-mono.text-sm.font-medium",
+        "url": "https://www.trychroma.com/blog",
+        "parseMode": "html",
+        "allowUrlPrefixes": [
+          "https://www.trychroma.com/changelog/"
+        ]
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 240,
+      "tags": [
+        "官方",
+        "向量数据库"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "web-vllm-blog",
+      "name": "vLLM · Blog",
+      "kind": "web_list",
+      "config": {
+        "itemSelector": "article",
+        "linkSelector": "a[href^=\"/blog/\"]",
+        "titleSelector": "h3",
+        "publishedAtSelector": "time",
+        "url": "https://blog.vllm.ai",
+        "parseMode": "html",
+        "allowUrlPrefixes": [
+          "https://vllm.ai/blog/",
+          "https://blog.vllm.ai/blog/"
+        ]
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "官方",
+        "部署/工程"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "web-mcp-blog",
+      "name": "MCP · Blog",
+      "kind": "web_list",
+      "config": {
+        "itemSelector": "article",
+        "linkSelector": "a",
+        "titleSelector": "h2",
+        "url": "https://blog.modelcontextprotocol.io",
+        "parseMode": "html",
+        "allowUrlPrefixes": [
+          "https://blog.modelcontextprotocol.io/posts/"
+        ]
+      },
+      "tier": "T1",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 240,
+      "tags": [
+        "官方",
+        "MCP/工具调用"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "ext-rsshub-juejin-ai",
+      "name": "掘金 · 人工智能",
+      "kind": "external",
+      "config": {},
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "中文",
+        "Agent"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "ext-rsshub-juejin-backend",
+      "name": "掘金 · 后端",
+      "kind": "external",
+      "config": {},
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "中文",
+        "部署/工程"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "ext-rsshub-juejin-career",
+      "name": "掘金 · 代码人生",
+      "kind": "external",
+      "config": {},
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "中文",
+        "求职"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "ext-rsshub-rebase-hiring",
+      "name": "Rebase · 区块链招聘",
+      "kind": "external",
+      "config": {},
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "中文",
+        "招聘信息"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "ext-rsshub-ruanyf-hiring",
+      "name": "阮一峰周刊 · 谁在招人",
+      "kind": "external",
+      "config": {},
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "中文",
+        "招聘信息"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "ext-rsshub-hn-best",
+      "name": "Hacker News · Best",
+      "kind": "external",
+      "config": {},
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "英文",
+        "科技"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "ext-rsshub-eleduck",
+      "name": "电鸭社区",
+      "kind": "external",
+      "config": {},
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "中文",
+        "远程办公"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "ext-rsshub-nowcoder",
+      "name": "牛客网 · 推荐",
+      "kind": "external",
+      "config": {},
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "中文",
+        "面试/求职"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "ext-rsshub-infoq",
+      "name": "InfoQ · 推荐",
+      "kind": "external",
+      "config": {},
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "中文",
+        "部署/工程"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "ext-rsshub-anthropic",
+      "name": "Anthropic · News",
+      "kind": "external",
+      "config": {},
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "官方",
+        "Agent"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-openai-com-blog-rss-xml-b5703",
+      "name": "OpenAI Blog",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://openai.com/blog/rss.xml",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-f7992687b8d74b14bf2341e-233a6",
+      "name": "ChatGPT(@ChatGPTapp)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/f7992687b8d74b14bf2341eb3a0a5ec4",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-cb6169815e2e447e8e6148a-e7ba8",
+      "name": "Geoffrey Hinton(@geoffreyhinton)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/cb6169815e2e447e8e6148a4af3f9686",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-971dc1fc90da449bac23e5f-f2fa3",
+      "name": "OpenAI Developers(@OpenAIDevs)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/971dc1fc90da449bac23e5fad8a33d55",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-01f60d63a61b44d692cc35c-4a742",
+      "name": "Claude(@claudeai)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/01f60d63a61b44d692cc35c7feb0b4a4",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-08b5488b20bc437c8bfc317-48fab",
+      "name": "Andrew Ng(@AndrewYNg)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/08b5488b20bc437c8bfc317a52e5c26d",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-fc16750ce50741f1b1f05ea-a551f",
+      "name": "Hugging Face(@huggingface)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/fc16750ce50741f1b1f05ea1fb29436f",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-charlesliuyx-github-io-atom-xml-c047b",
+      "name": "遥行 Gofurther 技术&ML&BC博客",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://charlesliuyx.github.io/atom.xml",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "cn-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-44d9fa384087448a94d3c85-3ec3e",
+      "name": "Julien Chaumond(@julien_c)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/44d9fa384087448a94d3c8595f8d535e",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-5b632b7fba274f62928cdcc-4ef07",
+      "name": "AI产品黄叔(@PMbackttfuture)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/5b632b7fba274f62928cdcc9d3db4c5e",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "cn-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-a4bfe44bfc0d4c949da21eb-0b9e1",
+      "name": "Fei-Fei Li(@drfeifei)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/a4bfe44bfc0d4c949da21ebd3f5f42a5",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-831fac36aa0a49a9af79f35-3ebe0",
+      "name": "歸藏(guizang.ai)(@op7418)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/831fac36aa0a49a9af79f35dc1c9b5d9",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "cn-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-youkaichao-github-io-feed-xml-6e039",
+      "name": "Kaichao You",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://youkaichao.github.io/feed.xml",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "cn-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-developer-nvidia-com-blog-feed-623dc",
+      "name": "Nvidia Developer Blog",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://developer.nvidia.com/blog/feed",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-61f4b78554fb4b8fa5653ec-80f99",
+      "name": "Microsoft Research(@MSFTResearch)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/61f4b78554fb4b8fa5653ec5d924d15a",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-f5f4f928dede472ea550536-25571",
+      "name": "Yann LeCun(@ylecun)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/f5f4f928dede472ea55053672ad27ab6",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-af19d054e26a49129f23abf-cd78d",
+      "name": "Greg Brockman(@gdb)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/af19d054e26a49129f23abfa82d9e268",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-6bbf31cac345443585c3280-4b2ea",
+      "name": "Berkeley AI Research(@berkeley_ai)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/6bbf31cac345443585c3280320ba9009",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-fc28a211471b496682feff3-fc5ff",
+      "name": "Anthropic(@AnthropicAI)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/fc28a211471b496682feff329ec616e5",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-www-youtube-com-feeds-videos-xml-f0177",
+      "name": "DeepLearningAI",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCcIXc5mJsHVYTZR1maL5l9w",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-a99538443a484fcc846bdcc-82099",
+      "name": "Google DeepMind(@GoogleDeepMind)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/a99538443a484fcc846bdcc8f50745ec",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-8d2d03aea8af49818096da4-b1860",
+      "name": "Mistral AI(@MistralAI)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/8d2d03aea8af49818096da4ea00409d1",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-0c0856a69f9f49cf961018c-cf513",
+      "name": "OpenAI(@OpenAI)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/0c0856a69f9f49cf961018c32a0b0049",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-edf707b5c0b248579085f66-d5f53",
+      "name": "Andrej Karpathy(@karpathy)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/edf707b5c0b248579085f66d7a3c5524",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-05f1492e43514dc3862a076-d744c",
+      "name": "NVIDIA AI(@NVIDIAAI)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/05f1492e43514dc3862a076d3697c390",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-proceedings-mlr-press-feed-xml-6a6ad",
+      "name": "JMLR recent papers",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://proceedings.mlr.press//feed.xml",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-deepmind-com-blog-feed-basic-694bb",
+      "name": "Google DeepMind Blog",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://deepmind.com/blog/feed/basic",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-d5fc365556e641cba2278f5-9b97b",
+      "name": "Stanford AI Lab(@StanfordAILab)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/d5fc365556e641cba2278f501e8c6f92",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-dceb5cd131b34c72a8376cb-c7c23",
+      "name": "Jan Leike(@janleike)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/dceb5cd131b34c72a8376cba8ea5d864",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-d8121d969fb34c7daad2dd2-a0903",
+      "name": "Arthur Mensch(@arthurmensch)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/d8121d969fb34c7daad2dd2aac4ba270",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-googleresearch-blogspot-com-atom-xml-682bd",
+      "name": "Google AI Blog",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://googleresearch.blogspot.com/atom.xml",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-394acfaff8c44e09936f5bc-d5199",
+      "name": "Mustafa Suleyman(@mustafasuleyman)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/394acfaff8c44e09936f5bc0b8504f2c",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-b1013166769c49f8aa3fbdc-9e32f",
+      "name": "Jeff Dean(@JeffDean)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/b1013166769c49f8aa3fbdc222867054",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-c6cfe7c0d6b748499970732-d699a",
+      "name": "Jim Fan(@DrJimFan)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/c6cfe7c0d6b74849997073233fdea840",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-4a884d5e2f3740c5a26c9c0-30c6b",
+      "name": "Demis Hassabis(@demishassabis)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/4a884d5e2f3740c5a26c9c093de6388a",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-geohot-github-io-blog-feed-xml-f1282",
+      "name": "The singularity is nearer",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://geohot.github.io/blog/feed.xml",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-towardsdatascience-com-feed-237eb",
+      "name": "Towards Data Science - Medium",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://towardsdatascience.com/feed",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-4de0bd2d5cef4333a0260dc-080a3",
+      "name": "Google AI(@GoogleAI)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/4de0bd2d5cef4333a0260dc8157054a7",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-68b610deb24b47ae9a23681-9ff19",
+      "name": "DeepSeek(@deepseek_ai)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/68b610deb24b47ae9a236811563cda86",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-ef7c70f9568d45f4915169f-73323",
+      "name": "AI at Meta(@AIatMeta)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/ef7c70f9568d45f4915169fef4ce90b4",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-49666ce6fe3e4cb786c6574-ff20e",
+      "name": "Dario Amodei(@DarioAmodei)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/49666ce6fe3e4cb786c6574684542ec5",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-e30d4cd223f44bed9d40480-16fb0",
+      "name": "Sam Altman(@sama)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/e30d4cd223f44bed9d404807105c8927",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-3953aa71e87a422eb9d7bf6-e2ea4",
+      "name": "xAI(@xai)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/3953aa71e87a422eb9d7bf6ff1c7c43e",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-30ad80be93c84e44acc37d5-c6ee1",
+      "name": "Simon Willison(@simonw)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/30ad80be93c84e44acc37d5ddf31db57",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-4918efb13c47459b8dcaa79-2bb40",
+      "name": "Thomas Wolf(@Thom_Wolf)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/4918efb13c47459b8dcaa79cfdf72d09",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-3ca3c7698fd04611a0e7d14-8c314",
+      "name": "Kevin Weil 🇺🇸(@kevinweil)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/3ca3c7698fd04611a0e7d14fae93c84c",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-www-bensbites-com-feed-48186",
+      "name": "Ben's Bites",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.bensbites.com/feed",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-72dd496bfd9d44c5a5761a9-6e26f",
+      "name": "Midjourney(@midjourney)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/72dd496bfd9d44c5a5761a974630376d",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-6326c63a2dfa445bbde88be-90e13",
+      "name": "ollama(@ollama)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/6326c63a2dfa445bbde88bea0c3112c2",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-f299207df53745bca04a03d-b8cab",
+      "name": "Harrison Chase(@hwchase17)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/f299207df53745bca04a03db8d11c5aa",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-5287b4e0e13a4ab7ab7b1d5-ef286",
+      "name": "Cursor(@cursor_ai)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/5287b4e0e13a4ab7ab7b1d56f9d88960",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-www-reddit-com-r-machinelearning-rss-0a6fd",
+      "name": "Machine Learning",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://www.reddit.com/r/MachineLearning/.rss",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-f510f6e7eecf456ca7e2895-04ea9",
+      "name": "Jina AI(@JinaAI_)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/f510f6e7eecf456ca7e2895a46752888",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-0be252fedbe84ad7bea21be-10d96",
+      "name": "Dify(@dify_ai)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/0be252fedbe84ad7bea21be44b18da89",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-564237c3de274d58a04f064-3e97d",
+      "name": "Kling AI(@Kling_ai)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/564237c3de274d58a04f064920817888",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-67e259bd5be544ce84bbc86-9af21",
+      "name": "LlamaIndex 🦙(@llama_index)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/67e259bd5be544ce84bbc867eace54c2",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-f01b088d5a39473e854b071-ff0e2",
+      "name": "lmarena.ai(@lmarena_ai)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/f01b088d5a39473e854b07143df77ec5",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-fdd601ea751949e7bec9e4c-15b49",
+      "name": "Perplexity(@perplexity_ai)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/fdd601ea751949e7bec9e4cdad7c8e6c",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-83b1ea38940b4a1d81ea57d-1b9f4",
+      "name": "The Rundown AI(@TheRundownAI)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/83b1ea38940b4a1d81ea57d1ffb12ad7",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-862fee50a745423c87e2633-35b0b",
+      "name": "LangChain(@LangChainAI)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/862fee50a745423c87e2633b274caf1d",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-80032d016d654eb4afe741f-32ec5",
+      "name": "Qwen(@Alibaba_Qwen)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/80032d016d654eb4afe741ff34b7643d",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-e153fdd077df458b8298d97-df9d5",
+      "name": "Augment Code(@augmentcode)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/e153fdd077df458b8298d975c060dcc3",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-bestblogs-dev-feed-elevenlabsblog-1f543",
+      "name": "ElevenLabs Blog",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.bestblogs.dev/feed/elevenLabsBlog",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-e503a90c035c4b1d8f8dd34-fd58f",
+      "name": "OpenRouter(@OpenRouterAI)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/e503a90c035c4b1d8f8dd34907d15bf4",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-320181c4651a41a08015946-f0420",
+      "name": "ManusAI(@ManusAI_HQ)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/320181c4651a41a08015946b55f704ab",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-4a8273800ed34a069eecdb6-e69b2",
+      "name": "Windsurf(@windsurf_ai)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/4a8273800ed34a069eecdb6c5c1b9ccf",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-59e6b63ae9684d11be0ae13-c5732",
+      "name": "Aravind Srinivas(@AravSrinivas)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/59e6b63ae9684d11be0ae13d9e7420f2",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-evjang-com-feed-eae59",
+      "name": "Eric Jang",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://evjang.com/feed",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-news-mit-edu-topic-mitmachine-learning-rss-x-55046",
+      "name": "MIT News - Machine learning",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://news.mit.edu/topic/mitmachine-learning-rss.xml",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-feeds-feedburner-com-nvidiablog-ae67f",
+      "name": "NVIDIA AI Blog",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://feeds.feedburner.com/nvidiablog",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-news-mit-edu-rss-topic-artificial-intelligen-3cd3c",
+      "name": "MIT News - Artificial intelligence",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://news.mit.edu/rss/topic/artificial-intelligence2",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-341f7b9f8d9b477e8bb200c-0544a",
+      "name": "AK(@_akhaliq)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/341f7b9f8d9b477e8bb200caa7f32c6e",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-minimaxir-com-index-xml-6fc96",
+      "name": "minimaxir (Max Woolf)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://minimaxir.com/index.xml",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-7d19a619a1cc4a989612921-494d1",
+      "name": "AI Engineer(@aiDotEngineer)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/7d19a619a1cc4a9896129211269d2c85",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-42e6b4901b97498eab2ab64-d0228",
+      "name": "DeepLearning.AI(@DeepLearningAI)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/42e6b4901b97498eab2ab64c07d56177",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-9f35c76341554bd78c2b9e6-dfaa4",
+      "name": "Fireworks AI(@FireworksAI_HQ)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/9f35c76341554bd78c2b9e63dc4fa5d8",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-22af005b21ec45b1a4503ac-d9aaa",
+      "name": "AI SDK(@aisdk)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/22af005b21ec45b1a4503acca777b7f0",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-69d925d4a8d44221b03eecb-710b4",
+      "name": "Google AI Developers(@googleaidevs)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/69d925d4a8d44221b03eecbe07bd0f74",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-4d2d4165a7524217a08d3f5-ad78a",
+      "name": "Richard Socher(@RichardSocher)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/4d2d4165a7524217a08d3f57f27fa190",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-a719880fe66e4156a111187-6b85f",
+      "name": "Ideogram(@ideogram_ai)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/a719880fe66e4156a111187f50dae91b",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-3877c31cdb554cffb750b3b-9c08a",
+      "name": "Character.AI(@character_ai)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/3877c31cdb554cffb750b3b683c98c4d",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-aws-amazon-com-blogs-amazon-ai-feed-de508",
+      "name": "AWS Machine Learning Blog",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://aws.amazon.com/blogs/amazon-ai/feed",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-6e8e7b42cb434818810f87b-b1282",
+      "name": "Hunyuan(@TXhunyuan)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/6e8e7b42cb434818810f87bcf77d86fb",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-4cc14cbd15c74e189d537c4-68446",
+      "name": "Cognition(@cognition_labs)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/4cc14cbd15c74e189d537c415369e1a7",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-6fb337feeec44ca38b79491-d3688",
+      "name": "Google Gemini App(@GeminiApp)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/6fb337feeec44ca38b79491b971d868d",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-4f63d960de644aeebd0aa97-d8ce2",
+      "name": "Logan Kilpatrick(@OfficialLoganK)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/4f63d960de644aeebd0aa97e4994dafe",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-5dbd038a8f5140938d08775-93b5e",
+      "name": "clem 🤗(@ClementDelangue)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/5dbd038a8f5140938d0877511571797b",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-17687b1051204b2dbaed4ea-d1f35",
+      "name": "Poe(@poe_platform)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/17687b1051204b2dbaed4ea4c9178f28",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-a9aff6b016c143ed8728dd8-debf6",
+      "name": "HeyGen(@HeyGen_Official)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/a9aff6b016c143ed8728dd86eb70d7db",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-639cd13d44284e10ac89fbd-8df3c",
+      "name": "Lovable(@lovable_dev)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/639cd13d44284e10ac89fbd1c5399767",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-424e67b19eed4500b7a4409-67b82",
+      "name": "Milvus(@milvusio)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/424e67b19eed4500b7a440976bbd2ade",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-ce352bbf72e44033985bc75-65fb9",
+      "name": "Philipp Schmid(@_philschmid)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/ce352bbf72e44033985bc756db2ee0e2",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-a55f6e33dd224235aabaaba-bae37",
+      "name": "Qdrant(@qdrant_engine)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/a55f6e33dd224235aabaabaaf9d58a06",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-e65b5e59fcb544918c1ba17-322c4",
+      "name": "Hailuo AI (MiniMax)(@Hailuo_AI)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/e65b5e59fcb544918c1ba17f5758f0f8",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-qdrant-tech-index-xml-6be74",
+      "name": "Qdrant",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://qdrant.tech/index.xml",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-221a88341acb475db221a12-e72fd",
+      "name": "NotebookLM(@NotebookLM)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/221a88341acb475db221a12fed8208d0",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-3306d8b253ec4e03aca3c2e-08bc4",
+      "name": "Pika(@pika_labs)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/3306d8b253ec4e03aca3c2e9967e7119",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-e6bb4f612dd24db5bc1a681-09ec9",
+      "name": "Runway(@runwayml)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/e6bb4f612dd24db5bc1a6811e6dd5820",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-a636de3cbda0495daabd15b-efe3f",
+      "name": "Rowan Cheung(@rowancheung)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/a636de3cbda0495daabd15b9fd298614",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-12eba9c3db4940c5ab2a72b-3d66b",
+      "name": "Replicate(@replicate)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/12eba9c3db4940c5ab2a72bd00f9ff2c",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-acc648327c614d9b985b9fc-44be2",
+      "name": "Recraft(@recraftai)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/acc648327c614d9b985b9fc3d737165b",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-462aa134ed914f98b349168-c5adb",
+      "name": "cohere(@cohere)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/462aa134ed914f98b3491680ad9b36ed",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-771b32075fe54a83bdb6966-dfef7",
+      "name": "Groq Inc(@GroqInc)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/771b32075fe54a83bdb6966de9647b4f",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-baoyu-io-feed-xml-d9ed8",
+      "name": "宝玉的分享",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://baoyu.io/feed.xml",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "cn-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-5fca8ccd87344d388bc8633-e1eb3",
+      "name": "Scott Wu(@ScottWu46)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/5fca8ccd87344d388bc863304ed6fd86",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-97f1484ae48c430fbbf3438-1964c",
+      "name": "宝玉(@dotey)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/97f1484ae48c430fbbf3438099743674",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "cn-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-pytorch-org-feed-01119",
+      "name": "PyTorch",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://pytorch.org/feed",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-74e542992cf7441390c708f-2ee36",
+      "name": "小互(@imxiaohu)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/74e542992cf7441390c708f5601071d4",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "cn-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-35a38c5646d946fb894d8c3-58c57",
+      "name": "Gary Marcus(@GaryMarcus)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/35a38c5646d946fb894d8c30c1d9629e",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-524525de0d69407b80f0a7d-4defd",
+      "name": "Alex Albert(@alexalbert__)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/524525de0d69407b80f0a7d891fdc8df",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-www-technologyreview-com-feed-02730",
+      "name": "MIT Technology Review",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.technologyreview.com/feed",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-research"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-db648e4d4eae4822aa0d34f-446bc",
+      "name": "LovartAI(@lovart_ai)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/db648e4d4eae4822aa0d34f0faef7ad2",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-0277b0bbefd54df7bc6b788-9362c",
+      "name": "orange.ai(@oran_ge)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/0277b0bbefd54df7bc6b7880122da8f7",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-c04abb206bbf4f91b227950-f9225",
+      "name": "Firecrawl(@firecrawl_dev)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/c04abb206bbf4f91b22795024d6c0614",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-rsshub-imlg-co-telegram-channel-rollerrollin-fec12",
+      "name": "Roller | AI AGENT 中文社区 - Telegram Channel",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://rsshub.imlg.co/telegram/channel/rollerrolling",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "cn-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-rsshub-imlg-co-telegram-channel-synctoai-282ca",
+      "name": "Levix 空间站 - Telegram Channel",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://rsshub.imlg.co/telegram/channel/synctoai",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "cn-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-71ffd342cb5d478185ef7d5-2439b",
+      "name": "Genspark(@genspark_ai)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/71ffd342cb5d478185ef7d55bdfca011",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-aiweirdness-com-rss-da314",
+      "name": "Blog AI Weirdness",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://aiweirdness.com/rss",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-machinelearningmastery-com-blog-feed-de33f",
+      "name": "Machine Learning Mastery",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://machinelearningmastery.com/blog/feed",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-www-sciencedaily-com-rss-computers-math-arti-598ea",
+      "name": "Science Daily AI News",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-0e3ebaf288014c45b0d24b7-50250",
+      "name": "AI Breakfast(@AiBreakfast)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/0e3ebaf288014c45b0d24b71fe37312b",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-b9912ac9a29042cf8c83441-613bc",
+      "name": "Paul Couvert(@itsPaulAi)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/b9912ac9a29042cf8c834419dc44cb1f",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-api-xgo-ing-rss-user-c65c68f3713747bba863f92-ce2d5",
+      "name": "Patrick Loeber(@patloeber)",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://api.xgo.ing/rss/user/c65c68f3713747bba863f92d6b5e996f",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "en-ai-tools"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-plink-anyfeeder-com-weixin-msrasia-f9d1c",
+      "name": "微软研究院AI头条",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://plink.anyfeeder.com/weixin/MSRAsia",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "top-rss-list"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bulk-plink-anyfeeder-com-weixin-ai-era-d1fea",
+      "name": "新智元",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://plink.anyfeeder.com/weixin/AI_era",
+        "_aihot": {
+          "initialBackfillLimit": 1,
+          "pinnedInterval": 720
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 720,
+      "tags": [
+        "top-rss-list"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-rolling-stone-music-news",
+      "name": "Rolling Stone · Music News",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.rollingstone.com/music/music-news/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "媒体"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-nme-music-news",
+      "name": "NME · Music News",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.nme.com/music/news/feed",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "媒体"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-bandcamp-daily",
+      "name": "Bandcamp Daily",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://daily.bandcamp.com/feed",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": "bandcamp",
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "媒体",
+        "厂牌"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-djmag",
+      "name": "DJ Mag",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://djmag.com/rss.xml",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 60,
+      "tags": [
+        "媒体",
+        "电子音乐"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-dancing-astronaut",
+      "name": "Dancing Astronaut",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://dancingastronaut.com/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "tags": [
+        "媒体",
+        "电子音乐"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "rss-our-culture-music",
+      "name": "Our Culture · Music",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://ourculturemag.com/category/music/feed/",
+        "_aihot": {
+          "initialBackfillLimit": 1
+        }
+      },
+      "tier": "T2",
+      "owner_entity_id": null,
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "媒体",
+        "乐评"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "web-suno-blog",
+      "name": "Suno Blog",
+      "kind": "web_list",
+      "config": {
+        "url": "https://suno.com/blog",
+        "parseMode": "html",
+        "itemSelector": "a[href^=\"/blog/\"]",
+        "linkSelector": "a",
+        "titleSelector": "h2",
+        "publishedAtSelector": "p span:last-child",
+        "allowUrlPrefixes": [
+          "https://suno.com/blog/"
+        ],
+        "_aihot": {
+          "initialBackfillLimit": 2
+        }
+      },
+      "tier": "T1",
+      "owner_entity_id": "suno",
+      "participation_mode": "editorial",
+      "interval_minutes": 180,
+      "tags": [
+        "官方",
+        "AI 音乐"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    }
+  ]
+}
