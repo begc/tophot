@@ -21,7 +21,7 @@ body:
     attributes:
       label: 运行环境
       description: 写明系统、Docker 或本机部署、相关版本；网页问题请注明浏览器。
-      placeholder: Ubuntu / macOS；Docker Compose / Node.js；是否有反向代理；是否改过相关配置。
+      placeholder: Ubuntu / macOS；Docker Compose / Node.js；站点入口是否使用 Nginx、Caddy 或 CDN；是否改过相关配置。
     validations:
       required: true
   - type: textarea

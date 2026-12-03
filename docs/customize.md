@@ -31,9 +31,9 @@
 - `ITEM_COPY`：模型写的那句理由叫什么（`reasonLabel`，默认“推荐理由”），读者在网页和分享图上看不看得到 AI 评分（`showScore`；只管显示，公开 API 和 MCP 照样带分数）。
 - `REPORTS`：日报、周报、月报版面上的说法：报头的出版者一行和旁边的一个词、每种报告页面的描述、一期里的一条怎么称呼（`entry`，默认“件大事”）、报头上其余数字后面的单位、分享图上的条数说法。
 - `ALERTS`、`SOURCE_DEFAULTS`、`COMMUNITY_FEEDS`：告警里随部署而变的说法，后台新建信源时默认展不展示全文，哪些社区站信源按发帖的账号算热度。
-- `ACCESS`：给 Agent 的说明和 `llms.txt` 里的限流说法与建议的 User-Agent；前面的反向代理真的按 IP 限流了，再填 `ratePerMinute`。
+- `ACCESS`：给 Agent 的说明和 `llms.txt` 会用这里的限流值和建议的 User-Agent。只有站点入口确实按 IP 限流时才填 `ratePerMinute`。
 - `ADMIN`：后台几处给管理员的提示（选填）。
-- `DEPLOYMENT`：这个部署自己的安排：凭据文件放在哪、生产 API 启动时额外检查哪些凭据（`requiredSecrets`，默认空）、CDN 回源用的域名、后台登录回跳用的请求头、图片代理的流量上限、采集和图片直连（不走出网代理）的域名、精选评测默认用的样本，都可以不填。
+- `DEPLOYMENT`：可以留空。可指定凭据文件的位置、生产 API 启动时额外检查的凭据（`requiredSecrets`）、CDN 回源域名、后台登录后跳回原页用的请求头、从原站取图的流量上限、采集和取图时直接访问的域名，以及精选评测的默认样本。
 - `FEED_COPY`、`PUBLIC_CATEGORIES`：“全部动态”RSS 说明里补充的不含内容；公开接口（API、RSS、MCP）里和网页不同的类别，比如把一类并进另一类，上线后不要改。
 
 站点地址不写在这里，部署时用环境变量 `SITE_URL` 设置。

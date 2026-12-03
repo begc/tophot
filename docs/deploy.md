@@ -2,7 +2,7 @@
 
 ## 用 Docker（推荐）
 
-需要 Docker 和 Compose。构建镜像建议至少 2 核、4 GB 内存。使用 GitHub 界面 **Code** 菜单里的仓库地址克隆。
+需要 Docker 和 Compose。建议在至少有 2 核、4 GB 内存的机器上构建镜像。从 GitHub 的 Code 菜单复制克隆地址，填入 `REPO_URL`。
 
 ```bash
 # 将 REPO_URL 设置为仓库的克隆地址
@@ -11,7 +11,7 @@ cd tophot
 node scripts/init-env.ts
 ```
 
-`init-env.ts` 需要 Node.js 24.11 以上，会生成仅本机使用的 `.env` 和随机凭据。机器上没有 Node 时，可以通过 Docker 初始化：
+`init-env.ts` 会生成 `.env` 并填入随机密码和签名密钥，需用 Node.js 24.11 或更新版本运行。机器上没有 Node.js，可以在容器里运行同一个脚本：
 
 ```bash
 docker run --rm --user "$(id -u):$(id -g)" \
@@ -19,9 +19,9 @@ docker run --rm --user "$(id -u):$(id -g)" \
   node:24-trixie-slim node scripts/init-env.ts
 ```
 
-也可用 `cp .env.example .env && chmod 600 .env` 后手工配置。用 `openssl rand -hex 32` 分别生成 `ADMIN_PASSWORD`、`SESSION_SECRET`、`IMG_PROXY_SIGN_SECRET` 和 `POSTGRES_PASSWORD`。数据库密码使用十六进制，便于直接插入 Compose 的数据库 URL。凭据文件只留在部署机器。
+如果想手工配，在尚无 `.env` 时运行 `cp .env.example .env && chmod 600 .env`。用 `openssl rand -hex 32` 分别生成 `ADMIN_PASSWORD`、`SESSION_SECRET`、`IMG_PROXY_SIGN_SECRET` 和 `POSTGRES_PASSWORD`。数据库密码用十六进制字符，写进 Compose 的数据库 URL 时无需再转义。
 
-首次启动保持 `COLLECT_ENABLED=false` 和 `MODEL_CALLS_ENABLED=false`。这足以检查站点，无需填模型密钥。
+第一次先确认站点能启动。保留 `COLLECT_ENABLED=false` 和 `MODEL_CALLS_ENABLED=false`，此时不用填模型密钥。
 
 ```bash
 docker compose config -q
@@ -30,29 +30,33 @@ docker compose ps -a
 curl -fsS http://127.0.0.1:3000/api/health
 ```
 
-默认仅发布到宿主机的 `127.0.0.1:3000`。打开 <http://localhost:3000>，使用 `.env` 中的 `ADMIN_PASSWORD` 登录 `/admin`。数据库迁移和初始信源导入成功后，`setup` 会以状态码 0 退出；其余四个容器持续运行。新部署使用独立的 `tophot` Compose 项目和数据卷。操作已有实例时，先确认 Compose 项目名与目标数据卷。
+站点默认只在宿主机的 `127.0.0.1:3000` 开放。访问 <http://localhost:3000>，用 `.env` 中的 `ADMIN_PASSWORD` 登录 `/admin`。
 
-`docker compose` 会起五个容器：`db`（PostgreSQL 17）、`setup`（每次启动先跑数据库迁移和种子数据，然后退出）、`api`、`worker`（抓取、模型处理、定时任务）、`web`（网页）。`web` 只接收网站地址、API 地址等网页配置，通过 HTTP 读取 API；数据库、模型和管理员密钥，以及数据卷，只交给后端容器。
+默认会启动五个容器：`db` 运行 PostgreSQL 17，`setup` 迁移数据库并导入信源，成功后以状态码 0 退出。`api`、`worker` 和 `web` 持续运行。`worker` 负责采集、模型处理和定时任务，`web` 通过 HTTP 读取 API。后端凭据和数据卷不交给 `web`。新部署使用 `tophot` 项目和独立的数据卷；更新已有实例前，先核对项目名和数据卷。
 
 ### 启用采集与模型
 
-编辑本机 `.env`，按供应商实际提供的 OpenAI 兼容地址与模型 ID 填写 `LLM_BASE_URL`、`LLM_MODEL`、`LLM_API_KEY`。Docker Desktop 上，若 WorkBuddy 反代运行在宿主机的 8788 端口，可用：
+用自己部署的本地模型，或购买云端 API。两种方式都需要支持 OpenAI 兼容的聊天接口。在本机 `.env` 填写：
 
-```dotenv
-LLM_BASE_URL=http://host.docker.internal:8788/v1
-LLM_MODEL=deepseek-v4.1-flash
-LLM_CONCURRENCY=1
-LLM_MIN_INTERVAL_MS=5000
-```
+- `LLM_BASE_URL`：模型 API 的基础地址，包含服务要求的版本路径（如 `/v1`）。程序会自行追加 `/chat/completions`。
+- `LLM_MODEL`：服务端提供的模型 ID。
+- `LLM_API_KEY`：你给本地服务设置的密钥，或云服务商签发的 API Key。程序要求这一项非空。若本地服务不校验凭据且只在受控网络中使用，可以填非空占位值；占位值不会给服务加上鉴权。
 
-容器里的 `127.0.0.1` 指向容器自身。Linux Docker Engine 可使用反代在容器网络内的可达地址，或为 API、Worker 添加 `host.docker.internal:host-gateway` 的 `extra_hosts` 映射，并确保反代监听可达网卡。跨机器访问反代时，设置防火墙和认证。使用具名 WorkBuddy 模型时，另外配置 `WORKBUDDY_BASE_URL`、`WORKBUDDY_API_KEY`，并确认 `site/models.ts` 的预设模型 ID 与反代一致。
+购买云端 API 时，填写服务商给出的 HTTPS 接口地址。本地模型和站点直接跑在同一台机器上时，可以用 `127.0.0.1`。用 Docker 部署站点时，容器里的 `127.0.0.1` 指向容器自己，`api` 和 `worker` 要填能访问模型服务的地址。
 
-确认模型配置后，将两个安全阀设为 `true`，再运行 `docker compose up -d` 重新加载 `.env`。建议只运行一个 Worker，保证同端点限流在同一进程内生效。首次开启时检查后台的模型用量、预算和错误，按实际吞吐量调整间隔。
+- 模型跑在 Docker Desktop 的宿主机上时，用 `host.docker.internal`。
+- Linux Docker Engine 上，模型若与站点在同一容器网络内，用模型服务的容器地址。模型若在宿主机上，可给 `api` 和 `worker` 添加 `host.docker.internal:host-gateway` 的 `extra_hosts` 映射。确认服务对容器可达，只向需要访问的机器开放。
+
+若服务不接受模板里的额外参数，将 `LLM_EXTRA_JSON` 留空。不支持 JSON 模式时设 `LLM_JSON_MODE=false`，模型仍需按提示输出可解析的 JSON。
+
+确认[费用和数据风险](#风险声明)后，把 `COLLECT_ENABLED` 和 `MODEL_CALLS_ENABLED` 都设为 `true`，运行 `docker compose up -d` 加载新配置。
+
+先跑一个 `worker`，保留 `LLM_CONCURRENCY=1` 和 `LLM_MIN_INTERVAL_MS=5000`。看后台的用量和错误，再决定是否调快。每个 `worker` 按接口地址单独限流。同一接口返回 429 或 5xx 后至少暂停 60 秒；如果 `Retry-After` 或 `retry_after` 要求等更久，就按更长的时间等。
 
 ### 可选服务
 
 - Cloudflare Tunnel：在 Cloudflare 中创建远程管理隧道，将域名的源站设为 `http://web:3000`。本机 `.env` 填 `CLOUDFLARE_TUNNEL_TOKEN`、公开的 `SITE_URL=https://example.com` 和 `TRUST_PROXY=true`，执行 `docker compose --profile tunnel up -d --build`。
-- RSSHub：在 `.env` 生成并填入 `INGEST_TOKEN`（可用 `openssl rand -hex 32`）。执行 `docker compose --profile rsshub up -d --build`，然后在宿主机运行 `python3 scripts/rsshub-push.py --loop 180`。脚本读取自建 RSSHub 并推送给站点，只覆盖已配置的 RSSHub 路由。站点和 RSSHub 的本地访问地址分别可用 `TIDE_SITE`、`RSSHUB_BASE` 覆盖。RSSHub 需要出网代理时配置 `RSSHUB_PROXY_URI`。
+- RSSHub：用 `openssl rand -hex 32` 生成 `INGEST_TOKEN`，填入 `.env`。执行 `docker compose --profile rsshub up -d --build`，再在宿主机运行 `python3 scripts/rsshub-push.py --loop 180`。脚本只从已配置的 RSSHub 路由读取内容并推送给站点。要改站点或 RSSHub 的访问地址，分别设置 `TIDE_SITE`、`RSSHUB_BASE`。RSSHub 使用单独的出网服务时，填 `RSSHUB_PROXY_URI`。
 
 将 `SITE_URL` 设为读者实际访问的地址，RSS、分享链接、站点地图与 MCP 都使用它。
 
@@ -60,12 +64,20 @@ LLM_MIN_INTERVAL_MS=5000
 
 - 构建时 npm 走国内镜像：`docker compose build --build-arg NPM_REGISTRY=https://registry.npmmirror.com`，然后 `docker compose up -d`。
 - 拉取 Docker 镜像慢，先给 Docker 配置镜像加速。
-- 海外信源抓不到时，在 `.env` 里设置 `EGRESS_PROXY_URL`：抓信源和图片时走这个代理，调用模型接口不走。
-- 模型请求在同一 Worker 内按端点受 `LLM_CONCURRENCY` 和 `LLM_MIN_INTERVAL_MS` 限制。429/5xx 后冷却至少 60 秒，并同时尊重响应头和 JSON 中的 `retry_after`。归组和摘要保持串行。监控通过已有回执判断健康。分析队列期限为 20 分钟，启动时会同步旧分析队列的期限。
-- 自动分析和去重保留最近 24 小时的内容。执行入口和等待模型闸门后都会重新检查原文时间（无日期时用首次收录时间）；已过期的待处理任务直接跳过，未完成的自动去重候选结束确认、保留全部动态但不新增精选，也不继续触发去重告警。已完成的历史精选和人工归属保留，后台显式重评、重归组仍可处理旧文。新增信源的固定抓取周期写在 `config._aihot.pinnedInterval`，仅更新源码清单不会修改数据库里已有来源。`node scripts/sync-source-policies.ts` 默认预览；加 `--apply` 才同步，`--add=id1,id2` 仅补建指定来源。已有停用状态、其它配置和手工固定周期会保留，冲突会列出。
-- 自动分析队列每 5 分钟按内容时间刷新等待任务优先级，最近 6 小时的内容优先于 6–24 小时的内容；人工重评和正在运行的任务不调整，重试时间与次数保留。
-- 数据保留按小时分批执行：超过 30 天且已拒绝、跳过或已放弃处理的内容先清理，普通已完成内容超过 90 天清理；精选、报告引用、最新事件摘要和人工修改会保留。文章的轻量 identity tombstone 会阻止旧信源重新入库。模型回执保留计费与审计元数据，完成响应和已结束尝试超过 90 天分别归档、清理；pending、received、unknown 和自动放行记录不动。部署前先用脚本预览候选，启用后的定时任务自动执行有上限的批处理，后续按小时逐步追上，不会长事务锁表。
+- 服务器不能直连海外信源时，可把出网服务的地址填入 `EGRESS_PROXY_URL`。它只用于抓取信源和图片，不影响模型请求。
 - 对外提供网站服务需要先完成 ICP 备案，备案号填在 `site/site.ts` 的 `icp`。
+
+### 队列与数据保留
+
+自动分析和去重只处理最近 24 小时的内容。没有原文日期时，以首次收录时间为准。任务开始时、拿到模型调用名额后，都会检查是否已过期。过期的去重任务结束确认，已公开的条目仍可在“全部动态”查看，不再加入精选或触发去重告警。已有精选和人工归属照常保留，管理员仍可主动重评或重归组。
+
+归组和摘要队列各自串行。分析任务的执行期限为 20 分钟，启动时会同步旧队列的设置。监控从已有调用记录判断模型状态，不额外发请求。
+
+分析队列每 5 分钟刷新等待任务的优先级，先处理最近 6 小时的内容，再处理 6 到 24 小时的内容。人工重评和正在运行的任务不动，也不会改动重试时间和次数。
+
+信源的固定抓取周期写在 `config._aihot.pinnedInterval`。修改源码清单不会覆盖数据库里的来源。`node scripts/sync-source-policies.ts` 默认只预览，加 `--apply` 才同步，`--add=id1,id2` 用于补建指定来源。已有停用状态、其他配置和手工固定周期保留，脚本会列出冲突。
+
+每小时分批清理数据。已拒绝、跳过或放弃处理的内容保留 30 天，普通已完成的内容保留 90 天；精选、报告引用、最新事件摘要和人工修改会保留。系统保留已清理文章的去重标识，避免再次入库。模型回执保留计费与审计元数据，完成响应和已结束尝试超过 90 天后分别归档、清理；`pending`、`received`、`unknown` 和自动放行记录不动。升级前可按下文的“更新”一节预览清理范围。
 
 ### 配域名和 HTTPS
 
@@ -84,7 +96,7 @@ TRUST_PROXY=true           # 访客地址从 Caddy 转来的请求头里读
 docker compose --profile https up -d --build
 ```
 
-已经有 Nginx 的话，不用 Caddy，把站点反向代理到 `http://127.0.0.1:3000`，带上 `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`，并在 `.env` 里设 `TRUST_PROXY=true`。`SITE_URL` 一定要写成读者实际访问的地址：生成的链接、RSS、分享图和 MCP 都用它。
+已有 Nginx 时，可以用它作为 HTTPS 入口，把请求转发给 `http://127.0.0.1:3000`，不必再启动 Caddy。转发时加上 `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`，并在 `.env` 中设 `TRUST_PROXY=true`。`SITE_URL` 填读者实际访问的地址，RSS、分享图和 MCP 会用到它。
 
 MCP 默认接受 `SITE_URL` 的主机以及 `localhost`、`127.0.0.1`、`[::1]`。额外主机用 `MCP_ALLOWED_HOSTS` 配置，以逗号分隔，例如 `extra.example:8443,[2001:db8::1]`。主机名不区分大小写，IPv6 必须加方括号；可带 0–65535 的十进制端口，匹配时忽略端口。包含路径、用户信息或非法端口的配置不会生效。`127.1` 等别名需要明确列入；此配置只影响 Host 校验，不扩大浏览器 Origin 许可。
 
@@ -116,7 +128,7 @@ docker compose run --rm setup && docker compose up -d
 公开接口版本仍是 4.0.0，不需要增加环境变量或修改站点配置。迁移 `0056`、`0057` 创建并收集公开列表的查询统计，不删除数据，也不重写已有内容。
 
 - **往期报告仍需重新验证**：日期、周和月份确定的是哪一期，不代表内容永久不变。报告保留出刊时写下的标题和摘要，来源名和引用时间跟随当前公开资料；已撤回的引用及依赖它的导读、封面不再分发。保留报告副本的客户端在 `Cache-Control` 到期后带 `If-None-Match` 重新请求。
-- **自行配置过 Nginx 或 CDN 缓存的站点要检查规则**：公开网页、导航数据、API、RSS、条目 Markdown、报告分享图和站点地图遵循应用返回的缓存期限；不要另加更长的缓存期、到期后离线返回旧内容，或在转发旧响应时重新起算它的寿命。避免代理与 CDN 叠加缓存动态内容；更新时清理这些路径已有的代理/CDN 缓存，包括接入说明 `/api/v1/agent` 和 `/openapi-v1.json`。这两份说明在五分钟到期后也必须重新验证。框架不代管自建站的 CDN，也不替它清缓存。
+- **站点入口或 CDN 开了缓存时，检查缓存规则**：公开网页、导航数据、API、RSS、条目 Markdown、报告分享图和站点地图都按应用返回的缓存期限处理。不要延长缓存期限、到期后继续返回旧内容，或在发送旧响应时重新计时。避免入口和 CDN 同时缓存动态内容。更新时清理上述路径的缓存，也别漏掉 `/api/v1/agent` 和 `/openapi-v1.json`；这两份说明的缓存五分钟到期，也需要重新验证。应用不会替站点清理这些缓存。
 - **站点地图重建失败时不再无限沿用旧文件**：进程、磁盘副本和 HTTP 响应共用原来的五分钟期限，过期且无法重建时返回 `503` 和 `Retry-After`。MCP 继续使用 `no-store`；API 和 Agent 内容到期后重新验证。
 
 #### 社区修复与新资料的时间规则（2026 年 10 月 4 日）
@@ -148,7 +160,7 @@ docker compose run --rm setup && docker compose up -d
 - **`DEPLOYMENT.requiredSecrets`** 是生产 API 启动时额外检查的凭据清单，默认空；基本会话、图片签名和管理员登录校验仍然生效。只有你的部署要求某个可选集成必须配置时才填写。
 - **只属于你这个站的功能可以做成模块**：放进 `modules/<名字>/`，在 `site/modules/` 的清单里启用，见 [架构](architecture.md) 的“模块”。框架本身不带模块。
 - **Agent 接入页默认打开 MCP**，页面列出 MCP、RSS 和 API 三种接入方式。Agent Markdown 接口仍在 `/api/v1/agent`，可从页面下方“Agent 使用说明”进入。
-- **图片代理可以设流量上限**：`IMGPROXY_UPSTREAM_MB_PER_MINUTE`、`IMGPROXY_UPSTREAM_GB_PER_DAY`（或 `site.ts` 的 `DEPLOYMENT.imageUpstreamBudget`），默认不设。
+- **从原站取图的流量可以设上限**：`IMGPROXY_UPSTREAM_MB_PER_MINUTE`、`IMGPROXY_UPSTREAM_GB_PER_DAY`（或 `site.ts` 的 `DEPLOYMENT.imageUpstreamBudget`），默认不限。
 - **修复**：同样的数据每次给出同样的字节（排序遇到并列时补上唯一的次序，API 和 RSS 的 ETag 不再无故变化）；网页转给 api 的请求不再带上逐跳头，`Connection: close` 不再让下一个 POST 失败；`llms.txt` 的接入方式按实际数，不再写成四种。
 
 #### 升级到公开接口 4.0.0
@@ -161,7 +173,7 @@ docker compose run --rm setup && docker compose up -d
   - 新增 `public/`：`robots.txt`、`manifest.webmanifest` 原来在代码里生成，OpenAPI 说明原来在 `reference/`，现在都是这里的文件。原来填了 `contactEmail` 就会生成的 `/.well-known/security.txt`，现在要自己放一份 `public/.well-known/security.txt`。
   - 删掉了 `features.ts`、`chronicle.ts` 和 `chronicles/`；`topics.json` 里的 `orgNames`、`leaderboardProvider`、`chronicleTerms` 不再使用，可以删掉。
   - `taxonomy.ts` 的类别可以写 `feedLabel`（分类 RSS 标题里的名字，示例站用“AI 模型”这样的说法）和 `publicAs`；`ENTITIES` 加了几家公司。
-- **推送接口的限流可以设置**：`/api/ingest/items` 每个客户端每分钟最多推几次由 `INGEST_RATE_LIMIT` 决定，`docker compose` 默认 10，和以前一样；不用 Docker 时默认不限，前面没有代理限流的话在 `.env` 里设上。
+- **推送接口的限流可以设置**：`INGEST_RATE_LIMIT` 决定每个客户端每分钟能请求 `/api/ingest/items` 多少次。Docker Compose 默认是 10 次，非 Docker 部署默认不限。站点入口没有限流时，请在 `.env` 里设上。
 - **不再使用的环境变量**：`ARTIFICIAL_ANALYSIS_API_KEY`、`MONITOR_MODEL`，可以从 `.env` 删掉。
 
 #### 升级到公开接口 3.0.0
@@ -213,9 +225,19 @@ docker compose logs -f --tail 100 api worker web
 
 ## 花多少钱
 
-- **模型**：每条新资料先预筛一次；过了预筛的再评两次分、做一次结构化、写一次标题摘要，然后归组（有相近的报道时才调用），另外还有事件综述、周报月报的总述和精选的全文翻译。日报按规则编排，不调用模型。我们用示范信源在本地试跑，第一次导入的 152 条资料一共用了大约 930 次模型调用。之后每天用多少，取决于你的信源每天更新多少条。后台“模型与评测”页能看到每一步的调用次数和输入输出 token 数。
-- **付费采集**（X、公众号、Jina）：按请求计费，默认不启用，填了 key 才会用。
-- 所有付费服务都有每分钟、每小时、每天的调用上限（后台“设置 → 付费请求上限”），超过就暂停，不会一夜之间刷爆账单。填 0 表示立即停用这个服务。
+每篇进入分析的文章先预筛一次，通过后还要评分两次、提取结构、写标题和摘要。有相近报道时会调用模型判断事件关系；事件综述、周报月报的导读和精选全文翻译也可能用到模型。日报按规则编排，不调用模型。
+
+用量取决于信源更新得多快、有多少文章通过预筛。先开少量信源，在后台“模型与评测”看各步的请求次数和输入、输出 token 数，再按服务商的价格估算费用。本地模型也会占用算力。X、公众号和 Jina 等付费采集服务默认不启用，使用时另计费用。
+
+后台“设置 → 付费请求上限”可以按服务限制每分钟、每小时、每天的请求次数，填 0 会停用该服务。这些是请求次数上限，不能代替账单限额。服务商支持费用上限或用量告警时，也在服务商后台设好。
+
+## 风险声明
+
+站内摘要、翻译和事件归组可能出错。读者引用前应核对原文，部署者也应抽查自动发布的内容，发现错误及时更正或撤回。站内内容不应成为投资等重要决策的唯一依据。
+
+使用云端 API 时，模型请求可能包含文章正文和摘要。接入前确认服务商会不会留存请求、如何使用这些数据。未经授权，不要把私密材料或个人信息发给第三方。密码和 API Key 只留在部署环境，不提交 `.env`，也不要把数据库或未鉴权的模型端口暴露到公网。
+
+能公开阅读的文章也可能限制抓取和再分发。开站前核对信源条款；默认展示摘要和原文链接，得到许可再开启全文展示或分发。软件按 [MIT 许可证](../LICENSE) 原样提供，采集、发布和运行费用由部署者负责。升级或调整清理策略前，先备份并确认可以恢复。
 
 ## 不用 Docker
 
