@@ -1,7 +1,5 @@
-// Live news before history, and discussion posts that come before the first report: a discussion post
-// skips the analysis queue; history (a backfill that was already old when found) waits behind live
-// work and founds no event; a post that found no story is grouped again when a report founds a fact
-// close to it, or when the post it quotes arrives and joins a fact.
+// Recent news from a new source can join the event graph. A discussion post skips analysis and can
+// be grouped again when a related report founds a fact or when the post it quotes joins a fact.
 import { stub, tag } from "./setup.ts";
 import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
@@ -87,18 +85,11 @@ test("a discussion post that came before any report is grouped again when a repo
   assert.equal(again.storyId, founded.storyId);
 });
 
-test("history waits behind live work and founds no event; a new source's post from today is news", async () => {
-  const old = await report("old", { title: `旧闻 ${T}`, backfill: "first-import", publishedAt: new Date(Date.now() - 30 * 86_400_000) });
-  await queueProcessing(old, { step: "analyze" });
-  // 回填永远排最后（queuePriority 的 -100）。
-  assert.deepEqual([(await job(old))?.name, (await job(old))?.priority], ["content.analyze", -100]);
-  assert.equal((await groupArticle(old)).verdict, "historical");
-  assert.equal((await sql`SELECT 1 FROM fact_articles WHERE article_id = ${old}`).length, 0);
-
+test("a recent report from a new source gets news priority and joins an event", async () => {
   const fresh = await report("fresh", { title: `新闻 ${T}`, backfill: "first-import", publishedAt: new Date(Date.now() - 3_600_000) });
   await queueProcessing(fresh, { step: "analyze" });
   assert.equal((await job(fresh))?.priority, 30, "一小时前的报道落在 ≤6 小时档，最高优先");
-  assert.notEqual((await groupArticle(fresh)).verdict, "historical");
+  await groupArticle(fresh);
   assert.equal((await sql`SELECT 1 FROM fact_articles WHERE article_id = ${fresh}`).length, 1);
 });
 

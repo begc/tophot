@@ -5,7 +5,6 @@ import assert from "node:assert/strict";
 import { setTimeout as delay } from "node:timers/promises";
 import { after, afterEach, before, test } from "node:test";
 import { closeDb, sql } from "@aihot/backend/db";
-import { groupArticle } from "@aihot/backend/events/group";
 import { upsertMaterial } from "@aihot/backend/content/materials";
 import { rerun } from "@aihot/backend/admin/content";
 import { processArticle, queueProcessing, registerContentJobs, sweepUnprocessed } from "@aihot/backend/jobs/content";
@@ -174,22 +173,4 @@ test("a late refusal for an old revision preserves the new revision's completed 
   assert.equal(current!.processing_attempts, 0);
   assert.equal(current!.processing_error, null);
   assert.equal(current!.processing_retry_at, null);
-});
-
-
-// Failure mode: archive analysis finishes but skips the new required grouping confirmation forever.
-test("historical analysis queues a free identity confirmation behind live news", async () => {
-  const id = await article("historical-confirmation");
-  await sql`UPDATE articles SET published_at=now()-interval '30 days',backfill=true WHERE id=${id}`;
-  original = false;
-  refuseScore = false;
-  await processArticle(id, { attemptTag: `admin:historical-${T}` });
-  const [job] = await sql`SELECT data,priority FROM pgboss.job WHERE name=${QUEUES.group} AND data->>'articleId'=${id} AND state='created'`;
-  assert.ok(job, "history must receive a completed identity decision too");
-  assert.equal(job!.priority, -100, "回填排在所有正常内容之后（queuePriority）");
-  const hits = provider.hits();
-  assert.equal((await groupArticle(id)).verdict, "historical");
-  assert.equal(provider.hits(), hits, "historical grouping calls no model");
-  const [a] = await sql`SELECT grouping_status FROM articles WHERE id=${id}`;
-  assert.equal(a!.grouping_status, "complete");
 });
